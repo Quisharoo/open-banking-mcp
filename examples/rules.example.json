@@ -1,0 +1,54 @@
+[
+  {
+    "id": "example-apple-business",
+    "priority": 100,
+    "merchant_key": "apple",
+    "direction": "debit",
+    "except_amount": { "currency": "EUR", "amount": "4.99" },
+    "purpose": "business",
+    "project": "ACME",
+    "zero_amount": false,
+    "flow_kind": "expense"
+  },
+  {
+    "id": "example-apple-personal",
+    "priority": 110,
+    "merchant_key": "apple",
+    "direction": "debit",
+    "except_amount": null,
+    "exact_amount": { "currency": "EUR", "amount": "4.99" },
+    "purpose": "personal",
+    "project": null,
+    "flow_kind": "expense"
+  },
+  {
+    "id": "example-apple-distribution",
+    "priority": 100,
+    "merchant_key": "apple_distribution",
+    "direction": "credit",
+    "except_amount": null,
+    "purpose": "business",
+    "project": "ACME",
+    "flow_kind": "revenue"
+  },
+  {
+    "id": "example-hosting",
+    "priority": 100,
+    "merchant_key": "hetzner",
+    "direction": "debit",
+    "except_amount": null,
+    "purpose": "business",
+    "project": "ACME",
+    "flow_kind": "expense"
+  },
+  {
+    "id": "example-amazon",
+    "priority": 100,
+    "merchant_key": "amazon",
+    "direction": "either",
+    "except_amount": null,
+    "purpose": "personal",
+    "project": null,
+    "flow_kind": null
+  }
+]
