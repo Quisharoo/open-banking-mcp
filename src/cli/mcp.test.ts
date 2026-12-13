@@ -18,6 +18,7 @@ import type { BankApi } from "../lib/banking/reader.js";
 import { EnableBankingError } from "../lib/enable-banking/client.js";
 import type { EnableBankingTransaction } from "../lib/enable-banking/types.js";
 import { CHATGPT_TOOLS } from "../lib/mcp/tools.js";
+import packageJson from "../../package.json" with { type: "json" };
 import { MemoryStore } from "../lib/store/memory.js";
 import type { FinancialRule } from "../lib/analysis/classification.js";
 
@@ -154,7 +155,7 @@ const refs = (value: unknown) => z.array(z.object({ transaction_ref: z.string() 
 test("initialize handshake and tools/list over stdio publish the full tool set", async () => {
   const server = await start({ loadConfig: () => CONFIG, openStore: async () => new MemoryStore(), bank: syntheticBank().bank });
   try {
-    assert.deepEqual(server.client.getServerVersion(), { name: "open-banking-mcp", version: "0.1.0" });
+    assert.deepEqual(server.client.getServerVersion(), { name: "open-banking-mcp", version: packageJson.version });
     assert.match(server.client.getInstructions() ?? "", /obmcp connect/);
     const { tools } = await server.client.listTools();
     assert.deepEqual(tools.map((tool) => tool.name), CHATGPT_TOOLS.map((tool) => tool.name));

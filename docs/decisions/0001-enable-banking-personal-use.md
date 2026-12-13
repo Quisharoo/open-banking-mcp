@@ -3,7 +3,7 @@
 Status: accepted (from public docs, 2026-11-15). Items marked UNCONFIRMED need checking in the Enable Banking control panel or with support.
 
 ## Findings
-- Free personal use: Enable Banking's terms permit free production use by private individuals, limited to "Linked Accounts" (https://enablebanking.com/terms). A new production app is inactive until activated by linking accounts (https://enablebanking.com/docs/api/linked-accounts/). Business use needs a contract.
+- Free personal use: Enable Banking's terms permit free production use by private individuals, limited to "Linked Accounts" (https://enablebanking.com/terms/). A new production app is inactive until activated by linking accounts (https://enablebanking.com/docs/api/linked-accounts/). Business use needs a contract.
 - Linked-account cap per app: not published. UNCONFIRMED.
 - Redirect URLs: must be whitelisted on the app; unlisted ones fail with REDIRECT_URI_NOT_ALLOWED. All official examples use https. One third-party guide (Actual Budget) says only `https://` is accepted. Whether `http://127.0.0.1` or `https://localhost` is accepted: UNCONFIRMED.
 - Consent validity: set by the bank, usually up to 180 days. The ASPSP list returns `maximum_consent_validity` in seconds.

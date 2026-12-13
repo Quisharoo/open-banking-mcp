@@ -1,6 +1,6 @@
 # open-banking-mcp
 
-> `obmcp <cmd>` in any `fix` means `npx -y open-banking-mcp <cmd>` (or `node <repo>/dist/cli.js <cmd>` before publish).
+> `obmcp <cmd>` here and in any `fix` means `node <repo>/dist/cli.js <cmd>`, where `<repo>` is the absolute path of your clone.
 
 - Local stdio MCP server. Reads the user's own bank data through the user's own Enable Banking app. Read-only: no tool moves money.
 - Also stores local classification rules and one-off transaction labels. Transaction history is never stored.
@@ -9,8 +9,8 @@
 
 Run these in order. Stop at the first failing step and use the error table below.
 
-Until the package is published to npm, replace `npx -y open-banking-mcp <cmd>` with a local build:
-`git clone <repo-url> && cd open-banking-mcp && npm ci && npm run build`, then `node <repo>/dist/cli.js <cmd>`.
+Build from source: `git clone https://github.com/Quisharoo/open-banking-mcp && cd open-banking-mcp && npm ci && npm run build`.
+Never run `npx open-banking-mcp`: that npm name belongs to an unrelated package.
 
 ### 1. Create an Enable Banking app (user action, browser)
 
@@ -18,7 +18,7 @@ Until the package is published to npm, replace `npx -y open-banking-mcp <cmd>` w
 - Register a new application for production use. You need the application ID and its private key PEM file; save the PEM locally. (How the control panel issues the key, and the ID's format, are unconfirmed.)
 - Whitelist the redirect URL `https://localhost/obmcp-callback` on the app. Unlisted redirects fail with `REDIRECT_URI_NOT_ALLOWED`.
 - Activate the app by linking your own accounts (new production apps are inactive until then): https://enablebanking.com/docs/api/linked-accounts/
-- Free production use is limited to private individuals and "Linked Accounts": https://enablebanking.com/terms
+- Free production use is limited to private individuals and "Linked Accounts": https://enablebanking.com/terms/
 - Never use another person's app ID or key. This repo ships none.
 
 Unconfirmed (as of 2026-11-15, see `docs/decisions/0001-enable-banking-personal-use.md`):
@@ -67,19 +67,19 @@ Agents: use the two-step flow. stdin is not a terminal, so plain `connect` in pa
 
 1. Run:
    ```bash
-   npx -y open-banking-mcp connect --start --json
+   node <repo>/dist/cli.js connect --start --json
    ```
    It prints `{ "auth_url", "expires_at" }`. It saves the attempt to `<config dir>/pending-connect.json` (mode 600) and opens no browser.
 2. Give the user `auth_url`. Ask them to open it, approve access at their bank, then copy the full URL from the browser address bar and paste it back to you. With the default `redirectUrl` the browser lands on `https://localhost/obmcp-callback?...` and fails to load. That is expected.
 3. Before `expires_at` (10 minutes after `--start`), run with the pasted URL in single quotes:
    ```bash
-   npx -y open-banking-mcp connect --finish '<pasted URL>' --json
+   node <repo>/dist/cli.js connect --finish '<pasted URL>' --json
    ```
    It prints `{ "connected": true, "consent_expires_at" }` or `{ "connected": false, "code", "message", "fix" }`. On success it deletes `pending-connect.json`. On `missing_code` you can rerun `--finish` with the correct URL. On `state_mismatch`, `pending_expired` or `no_pending_connect`, start again at step 1.
 
 The auth code never leaves the machine. Never print or log the pasted URL beyond passing it to `--finish`.
 
-Humans in a terminal can run `npx -y open-banking-mcp connect` instead. It opens the authorization URL and prompts for the pasted URL (paste mode).
+Humans in a terminal can run `obmcp connect` instead. It opens the authorization URL and prompts for the pasted URL (paste mode).
 
 - Listen mode applies only when `redirectUrl` starts with `http://127.0.0.1:` or `http://localhost:`. The CLI then listens on that host and port and needs no paste. `--paste` forces paste mode.
 - `--json` prints the result as one JSON object.
@@ -88,15 +88,15 @@ Humans in a terminal can run `npx -y open-banking-mcp connect` instead. It opens
 ### 4. Register with the agent
 
 ```bash
-claude mcp add bank -- npx -y open-banking-mcp mcp
+claude mcp add bank -- node <repo>/dist/cli.js mcp
 ```
 
-For other clients, run the command `npx -y open-banking-mcp mcp` over stdio. Only JSON-RPC is written to stdout; diagnostics go to stderr.
+For other clients, run `node <repo>/dist/cli.js mcp` over stdio. Only JSON-RPC is written to stdout; diagnostics go to stderr.
 
 ### 5. Verify
 
 ```bash
-npx -y open-banking-mcp doctor
+node <repo>/dist/cli.js doctor
 ```
 
 - Prints JSON `{ ok, version, config_dir, checks[], consent_expires_at }` and exits 0 only if `ok` is true.
