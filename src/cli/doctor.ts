@@ -1,9 +1,8 @@
-import { readFileSync } from "node:fs";
 import { stat } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 
 import { isConfigError, loadConfig } from "../lib/config.js";
 import type { Config } from "../lib/config.js";
+import { packageVersion } from "../lib/version.js";
 import { configDir, keyPath, pendingConnectPath, storePath } from "../lib/paths.js";
 import { createEnableBankingClient } from "../lib/enable-banking/client.js";
 import { CONSENT_EXPIRING_DAYS, safeBankFailure } from "../lib/banking/reader.js";
@@ -49,15 +48,6 @@ export interface DoctorDeps {
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const CONNECT = "obmcp connect";
-
-function readVersion(): string {
-  try {
-    const url = new URL("../../package.json", import.meta.url);
-    return (JSON.parse(readFileSync(fileURLToPath(url), "utf8")) as { version: string }).version;
-  } catch {
-    return "unknown";
-  }
-}
 
 async function mode(path: string): Promise<number | null> {
   try {
@@ -274,7 +264,7 @@ export async function runDoctor(deps: DoctorDeps = {}): Promise<DoctorReport> {
 
   return {
     ok: checks.every((c) => c.ok),
-    version: readVersion(),
+    version: packageVersion(),
     config_dir: dir,
     checks,
     consent_expires_at: consentExpiresAt,

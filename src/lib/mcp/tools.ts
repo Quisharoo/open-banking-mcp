@@ -6,6 +6,7 @@ import {
   type Tool,
 } from "@modelcontextprotocol/sdk/types.js";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
+import { packageVersion } from "../version.js";
 
 import { analyzeSpending } from "../analysis/engine.js";
 import { observeAccountTransactionIdentities } from "../analysis/identity-observation.js";
@@ -285,7 +286,7 @@ export interface McpServerOptions {
 
 function newServer() {
   return new Server(
-    { name: "open-banking-mcp", version: "0.1.0" },
+    { name: "open-banking-mcp", version: packageVersion() },
     { capabilities: { tools: {} }, instructions: SERVER_INSTRUCTIONS },
   );
 }
