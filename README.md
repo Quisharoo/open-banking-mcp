@@ -6,7 +6,7 @@ A local, read-only MCP server that lets your AI agent read your own bank transac
 
 You need Node.js 22 or later and your own [Enable Banking](https://enablebanking.com) app: its application ID and private key PEM file, with `https://localhost/obmcp-callback` whitelisted as a redirect URL. Only Revolut (Ireland) is tested.
 
-Build from source. Don't use `npx open-banking-mcp`: that npm name belongs to an unrelated package.
+Build from source. The package is `@quisharoo/open-banking-mcp` and is not published to npm. Don't use `npx open-banking-mcp`: that unscoped npm name belongs to an unrelated package.
 
 ```sh
 git clone https://github.com/Quisharoo/open-banking-mcp

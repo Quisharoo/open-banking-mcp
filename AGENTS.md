@@ -10,7 +10,7 @@
 Run these in order. Stop at the first failing step and use the error table below.
 
 Build from source: `git clone https://github.com/Quisharoo/open-banking-mcp && cd open-banking-mcp && npm ci && npm run build`.
-Never run `npx open-banking-mcp`: that npm name belongs to an unrelated package.
+The package is `@quisharoo/open-banking-mcp` and is not published to npm. Never run `npx open-banking-mcp`: that unscoped npm name belongs to an unrelated package.
 
 ### 1. Create an Enable Banking app (user action, browser)
 
