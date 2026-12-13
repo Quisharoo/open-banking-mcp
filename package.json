@@ -1,7 +1,7 @@
 {
-  "name": "open-banking-mcp",
+  "name": "@quisharoo/open-banking-mcp",
   "version": "0.1.0",
-  "description": "MCP server for open banking data",
+  "description": "A local, read-only MCP server that lets your AI agent read your own bank transactions through your own Enable Banking app and classify them locally.",
   "type": "module",
   "engines": {
     "node": ">=22"
