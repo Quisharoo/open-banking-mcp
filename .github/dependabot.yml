@@ -1,5 +1,6 @@
-# Keeps the commit-SHA pins in .github/workflows current; the version comment moves with them.
-# One grouped pull request per month, so a bump costs one merge, not one per action.
+# Keeps the commit-SHA pins in .github/workflows current; the version comment moves with them,
+# and keeps package dependencies current. One grouped pull request per ecosystem a month; Dependabot
+# pull requests merge once required checks pass (dependabot-automerge in standard.yml).
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -8,4 +9,14 @@ updates:
       interval: monthly
     groups:
       actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      npm:
+        patterns: ["*"]
+      npm-security:
+        applies-to: security-updates
         patterns: ["*"]
