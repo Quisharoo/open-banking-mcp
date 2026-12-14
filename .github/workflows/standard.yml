@@ -9,3 +9,8 @@ on:
 jobs:
   standard:
     uses: Quisharoo/.github/.github/workflows/standard.yml@main
+  dependabot:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: Quisharoo/.github/.github/workflows/dependabot-automerge.yml@main
