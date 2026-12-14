@@ -1,0 +1,7 @@
+# Keeps the commit-SHA pins in .github/workflows current; the version comment moves with them.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
