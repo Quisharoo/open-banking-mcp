@@ -165,3 +165,11 @@ npm run typecheck && npm test && npm run check:private && npm run build
 
 - Node >=22, ESM. Relative imports use `.js` extensions. `dist/cli.js` is the `obmcp` bin.
 - `npm run check:private` rejects maintainer-specific strings. Patterns come from `OBMCP_PRIVATE_PATTERNS` (comma-separated) or an untracked `.private-patterns` file (one per line). With none configured it warns and passes; `--require` makes it fail (used by `prepublishOnly`).
+
+Delegation principles: [the delegation manifesto](https://github.com/Quisharoo/delegation-manifesto).
+Enforce them with the strongest mechanism that fits (types, generated copies, behaviour tests), never a regex over source.
+When a breach slips through, the fix adds the check that would have caught it, and that check's failure names the principle and the fix.
+
+## Review guidelines
+
+- A new second owner of an existing decision is a blocking finding.
