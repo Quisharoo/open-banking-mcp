@@ -1,7 +1,11 @@
 # Keeps the commit-SHA pins in .github/workflows current; the version comment moves with them.
+# One grouped pull request per month, so a bump costs one merge, not one per action.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
