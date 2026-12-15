@@ -10,4 +10,14 @@ Run `node dist/cli.js --help` for CLI options. See the [MCP tool contract](docs/
 
 ## Test
 
-Run `npm test` from the repository root. See [Development](AGENTS.md#development) for the full checks.
+From the repository root, run
+
+```sh
+npm test
+```
+
+See [Development](AGENTS.md#development) for the full checks.
+
+## License
+
+[MIT](LICENSE)
